@@ -1,5 +1,6 @@
 // Axiom Academy: loads courses from data/courses.csv and handles the enrollment form.
-const WHATSAPP = "910000000000"; // TODO: your number with country code, no + sign
+const WHATSAPP = "910000000000"; // your number with country code, no + sign
+const SHEET_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; // Google Apps Script Web app URL
 
 function parseCSV(text) {
   const rows = []; let row = [], cell = "", q = false;
@@ -19,11 +20,18 @@ function parseCSV(text) {
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function cardHTML(c) {
+function priceHTML(c) {
+  const m = String(c.price).trim().match(/^(\d+)\s*(.*)$/);
+  const amount = m ? money(m[1]) : esc(c.price);
+  const unit = m && m[2] ? ` <small>${esc(m[2].toLowerCase())}</small>` : "";
   const old = c.original_price ? ` <s>${money(c.original_price)}</s>` : "";
+  return amount + unit + old;
+}
+
+function cardHTML(c) {
   return `<div class="card"><span class="meta">${esc(c.tag)} · ${esc(c.mode)}</span>
     <h3>${esc(c.title)}</h3><p>${esc(c.description)}</p>
-    <div class="price">${money(c.price)}${old}</div>
+    <div class="price">${priceHTML(c)}</div>
     <p><a class="btn" href="#enroll" data-course="${esc(c.title)}" data-tag="${esc(c.tag)}">Enroll</a></p></div>`;
 }
 
@@ -37,14 +45,13 @@ async function loadCourses() {
     const courses = parseCSV(await res.text());
     school.innerHTML = courses.filter(c => c.category === "school").map(cardHTML).join("");
     comp.innerHTML = courses.filter(c => c.category !== "school").map(cardHTML).join("");
-    select.innerHTML = courses.map(c => `<option>${esc(c.tag === "Full course" || c.tag === "Mock series" ? c.title : c.tag + " - " + c.title)}</option>`).join("");
+    select.innerHTML = courses.map(c => `<option>${esc(c.title)}</option>`).join("");
     document.addEventListener("click", e => {
       const a = e.target.closest("[data-course]");
-      if (a) { const label = (a.dataset.tag.startsWith("Class") ? a.dataset.tag + " - " : "") + a.dataset.course;
-        [...select.options].forEach(o => { if (o.text === label) select.value = o.text; }); }
+      if (a) { [...select.options].forEach(o => { if (o.text === a.dataset.course) select.value = o.text; }); }
     });
   } catch (err) {
-    const msg = "<p>Courses could not be loaded. If you opened this file directly, run a local server (see README) or view the hosted site.</p>";
+    const msg = "<p>Courses could not be loaded. Please refresh the page or contact us.</p>";
     school.innerHTML = comp.innerHTML = msg;
   }
 }
@@ -52,8 +59,15 @@ async function loadCourses() {
 document.getElementById("f").addEventListener("submit", ev => {
   ev.preventDefault();
   const id = "AXM-" + Date.now().toString(36).toUpperCase().slice(-6);
+  const data = { id: id, name: n.value, phone: p.value, email: e.value, course: c.value };
+
+  // Save to Google Sheet and email the owner
+  if (SHEET_URL.startsWith("https://")) {
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) }).catch(() => {});
+  }
+
   document.getElementById("eid").textContent = id;
-  const text = `Hi Axiom Academy, I want to enroll.\nName: ${n.value}\nPhone: ${p.value}\nCourse: ${c.value}\nEnrollment ID: ${id}`;
+  const text = `Hi Axiom Academy, I want to enroll.\nName: ${data.name}\nPhone: ${data.phone}\nCourse: ${data.course}\nEnrollment ID: ${id}`;
   document.getElementById("wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   document.getElementById("idbox").style.display = "block";
 });
