@@ -1,0 +1,61 @@
+// Axiom Academy: loads courses from data/courses.csv and handles the enrollment form.
+const WHATSAPP = "910000000000"; // TODO: your number with country code, no + sign
+
+function parseCSV(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i+1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i].trim()])));
+}
+
+const money = n => "₹" + Number(n).toLocaleString("en-IN");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function cardHTML(c) {
+  const old = c.original_price ? ` <s>${money(c.original_price)}</s>` : "";
+  return `<div class="card"><span class="meta">${esc(c.tag)} · ${esc(c.mode)}</span>
+    <h3>${esc(c.title)}</h3><p>${esc(c.description)}</p>
+    <div class="price">${money(c.price)}${old}</div>
+    <p><a class="btn" href="#enroll" data-course="${esc(c.title)}" data-tag="${esc(c.tag)}">Enroll</a></p></div>`;
+}
+
+async function loadCourses() {
+  const school = document.getElementById("school-grid");
+  const comp = document.getElementById("courses-grid");
+  const select = document.getElementById("c");
+  try {
+    const res = await fetch("data/courses.csv");
+    if (!res.ok) throw new Error(res.status);
+    const courses = parseCSV(await res.text());
+    school.innerHTML = courses.filter(c => c.category === "school").map(cardHTML).join("");
+    comp.innerHTML = courses.filter(c => c.category !== "school").map(cardHTML).join("");
+    select.innerHTML = courses.map(c => `<option>${esc(c.tag === "Full course" || c.tag === "Mock series" ? c.title : c.tag + " - " + c.title)}</option>`).join("");
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-course]");
+      if (a) { const label = (a.dataset.tag.startsWith("Class") ? a.dataset.tag + " - " : "") + a.dataset.course;
+        [...select.options].forEach(o => { if (o.text === label) select.value = o.text; }); }
+    });
+  } catch (err) {
+    const msg = "<p>Courses could not be loaded. If you opened this file directly, run a local server (see README) or view the hosted site.</p>";
+    school.innerHTML = comp.innerHTML = msg;
+  }
+}
+
+document.getElementById("f").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const id = "AXM-" + Date.now().toString(36).toUpperCase().slice(-6);
+  document.getElementById("eid").textContent = id;
+  const text = `Hi Axiom Academy, I want to enroll.\nName: ${n.value}\nPhone: ${p.value}\nCourse: ${c.value}\nEnrollment ID: ${id}`;
+  document.getElementById("wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  document.getElementById("idbox").style.display = "block";
+});
+
+loadCourses();
