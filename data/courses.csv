@@ -1,10 +1,5 @@
 category,tag,title,mode,description,price,original_price
-school,Class 8,Foundation Batch,Online + Offline,"Maths, Science and English with concept building and weekly tests.",6000,
-school,Class 9,Foundation Batch,Online + Offline,"Maths, Science and Social Science, preparing for the board years.",7000,
-school,Class 10,Board Batch,Online + Offline,"Full syllabus revision, sample papers and board-pattern mocks.",8000,
-school,Class 11,Science Batch,Online + Offline,"Physics, Chemistry, Maths or Biology with entrance-style practice.",12000,
-school,Class 12,Board + Entrance Batch,Online + Offline,"Board preparation alongside entrance exam practice and full mocks.",12000,
-competitive,Full course,CSIR NET Physical Science,Online,"Live classes five days a week, notes, topic-wise PYQs and monthly mocks.",12000,15000
-competitive,Full course,GATE Physics,Offline,"Classroom batch with weekly tests, doubt sessions and printed material.",10000,13000
-competitive,Full course,IIT JAM Physics,Hybrid,"Concept classes plus practice sets built for the JAM pattern.",8000,10000
-competitive,Mock series,All-in-one Mock Test Series,Online + Offline,"12 full-length papers with results and question-wise analysis.",2500,
+competitive,Full course,JEE Main & Advanced Physics,Online (Live),"Concept-based physics for JEE Main and Advanced, with PYQs, advanced problem solving and a DPP after every class.",12000,
+competitive,Full course,NEET Physics,Online (Live),"NEET physics from basics to exam level, with handwritten notes, PYQs and weekly tests.",10000,
+school,Full course,Class XI & XII Physics,Online (Live),"Physics for CBSE, ISC and State Boards, with concept clarity, notes, DPPs and regular tests.",8000,
+school,Full course,Foundation Physics (Class 8 to 10),Online (Live),"Build strong basics in physics with simple concepts, regular practice and a DPP after every class.",5000,
