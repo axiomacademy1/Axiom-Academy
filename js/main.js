@@ -1,6 +1,6 @@
 // Axiom Academy: loads courses from data/courses.csv and handles the enrollment form.
 const WHATSAPP = "910000000000"; // your number with country code, no + sign
-const SHEET_URL = "PASTE_YOUR_WEB_APP_URL_HERE"; // Google Apps Script Web app URL
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbzUgNlv2ReXCxZmDEL1wzrlDOa1Ak3DiDkInCnDeCcIKQvgR6e4R7zSSoqLkOCHqWQ/exec"; // Google Apps Script Web app URL
 
 function parseCSV(text) {
   const rows = []; let row = [], cell = "", q = false;
