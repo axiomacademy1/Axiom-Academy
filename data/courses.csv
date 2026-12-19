@@ -1,5 +1,6 @@
-category,tag,title,mode,description,price,original_price
-competitive,Full course,JEE Main & Advanced Physics,Online (Live),"Concept-based physics for JEE Main and Advanced, with PYQs, advanced problem solving and a DPP after every class.",1000 per month,
-competitive,Full course,NEET Physics,Online (Live),"NEET physics from basics to exam level, with handwritten notes, PYQs and weekly tests.",1000 per month,
-school,Full course,Class XI & XII Physics,Online (Live),"Physics for CBSE, ISC and State Boards, with concept clarity, notes, DPPs and regular tests.",800 per month,
-school,Full course,Foundation Physics (Class 8 to 10),Online (Live),"Build strong basics in physics with simple concepts, regular practice and a DPP after every class.",500 per month,
+
+id,mode,course_type,course_name,delivery,description,price,original_price
+1,competitive,Full course,JEE Main & Advanced Physics,Online (Live),"Concept-based physics for JEE Main and Advanced, with PYQs, advanced problem solving and a DPP after every class.",1000 per month,
+2,competitive,Full course,NEET Physics,Online (Live),"NEET physics from basics to exam level, with handwritten notes, PYQs and weekly tests.",1000 per month,
+3,school,Full course,Class XI & XII Physics,Online (Live),"Physics for CBSE, ISC and State Boards, with concept clarity, notes, DPPs and regular tests.",800 per month,
+4,school,Full course,Foundation Physics (Class 8 to 10),Online (Live),"Build strong basics in physics with simple concepts, regular practice and a DPP after every class.",500 per month,
