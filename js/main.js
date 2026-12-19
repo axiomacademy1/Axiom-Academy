@@ -1,174 +1,447 @@
 
-/* =====================================
-   AXIOM ACADEMY - MAIN JAVASCRIPT
-   ===================================== */
+/* ==========================================
+   AXIOM ACADEMY - WEBSITE JAVASCRIPT
+   ========================================== */
 
-// 1. ACADEMY SETTINGS
-
-const ACADEMY = {
-    name: "AXIOM Academy",
-    whatsapp: "916009106626",
-    location: "Mathikere, Bengaluru"
-};
+const WHATSAPP_NUMBER = "916009106626";
+const COURSES_FILE = "data/courses.csv";
 
 
-// 2. MOBILE NAVIGATION
+/* ==========================================
+   1. MOBILE NAVIGATION
+   ========================================== */
 
-const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("nav");
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#main-nav");
 
-if (menuButton && navigation) {
+if (menuToggle && navigation) {
 
-    menuButton.addEventListener("click", () => {
+    menuToggle.addEventListener("click", () => {
+
         navigation.classList.toggle("active");
+
+        const isOpen = navigation.classList.contains("active");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
     });
+
+    // Close menu after clicking a navigation link
 
     navigation.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", () => {
+
             navigation.classList.remove("active");
+            menuToggle.textContent = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+
         });
 
     });
+
 }
 
 
-// 3. SMOOTH SCROLLING
+/* ==========================================
+   2. CSV PARSER
+   Handles commas inside quoted descriptions
+   ========================================== */
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+function parseCSV(text) {
 
-    link.addEventListener("click", function(e) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
 
-        const target = document.querySelector(
-            this.getAttribute("href")
-        );
+    for (let i = 0; i < text.length; i++) {
 
-        if (target) {
-            e.preventDefault();
+        const char = text[i];
+        const nextChar = text[i + 1];
 
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+        if (char === '"') {
+
+            if (insideQuotes && nextChar === '"') {
+
+                value += '"';
+                i++;
+
+            } else {
+
+                insideQuotes = !insideQuotes;
+
+            }
+
+        } else if (char === "," && !insideQuotes) {
+
+            row.push(value.trim());
+            value = "";
+
+        } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+
+            if (char === "\r" && nextChar === "\n") {
+                i++;
+            }
+
+            row.push(value.trim());
+
+            if (row.some(cell => cell !== "")) {
+                rows.push(row);
+            }
+
+            row = [];
+            value = "";
+
+        } else {
+
+            value += char;
+
         }
+
+    }
+
+    // Last row
+
+    row.push(value.trim());
+
+    if (row.some(cell => cell !== "")) {
+        rows.push(row);
+    }
+
+    if (rows.length < 2) {
+        return [];
+    }
+
+    const headers = rows[0].map(header =>
+        header.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
+
+    return rows.slice(1).map(cells => {
+
+        const course = {};
+
+        headers.forEach((header, index) => {
+            course[header] = cells[index] || "";
+        });
+
+        return course;
 
     });
 
-});
+}
 
 
-// 4. STUDENT REGISTRATION FORM
+/* ==========================================
+   3. COURSE ICONS
+   ========================================== */
 
-const admissionForm = document.getElementById("admissionForm");
+function getCourseIcon(courseName) {
 
-if (admissionForm) {
+    const name = courseName.toLowerCase();
 
-    admissionForm.addEventListener("submit", function(e) {
+    if (name.includes("jee")) {
+        return "🚀";
+    }
 
-        e.preventDefault();
+    if (name.includes("neet")) {
+        return "🧬";
+    }
 
-        // Get student details
+    if (name.includes("foundation")) {
+        return "⚛️";
+    }
 
-        const name = document.getElementById("studentName").value.trim();
+    if (name.includes("class")) {
+        return "📚";
+    }
 
-        const phone = document.getElementById("studentPhone").value.trim();
+    return "🎓";
 
-        const email = document.getElementById("studentEmail").value.trim();
-
-        const course = document.getElementById("studentCourse").value;
-
-        const message = document.getElementById("studentMessage").value.trim();
+}
 
 
-        // Validate phone number
+/* ==========================================
+   4. FORMAT COURSE PRICE
+   ========================================== */
 
-        if (!/^[6-9]\d{9}$/.test(phone)) {
+function formatPrice(price) {
 
-            alert("Please enter a valid 10-digit Indian mobile number.");
+    const amount = Number(String(price).replace(/[^\d.]/g, ""));
 
-            return;
+    if (!Number.isFinite(amount)) {
+        return price || "Contact us";
+    }
+
+    return "₹" + amount.toLocaleString("en-IN");
+
+}
+
+
+/* ==========================================
+   5. COURSE FEATURES
+   ========================================== */
+
+function getCourseFeatures(course) {
+
+    const mode = course.mode.toLowerCase();
+    const name = course.course_name.toLowerCase();
+
+    if (name.includes("jee")) {
+
+        return [
+            "JEE Main & Advanced preparation",
+            "Previous Year Questions",
+            "Advanced problem solving",
+            "DPP after every class"
+        ];
+
+    }
+
+    if (name.includes("neet")) {
+
+        return [
+            "NCERT-based preparation",
+            "Handwritten notes",
+            "Previous Year Questions",
+            "Weekly tests"
+        ];
+
+    }
+
+    if (mode === "school" && name.includes("class")) {
+
+        return [
+            "CBSE, ISC and State Boards",
+            "Concept clarity",
+            "Notes and DPPs",
+            "Regular tests"
+        ];
+
+    }
+
+    return [
+        "Strong Physics fundamentals",
+        "Simple concept explanations",
+        "Regular practice",
+        "DPP after every class"
+    ];
+
+}
+
+
+/* ==========================================
+   6. CREATE COURSE CARD
+   ========================================== */
+
+function createCourseCard(course) {
+
+    const card = document.createElement("article");
+
+    card.className = "course-card";
+
+    const icon = getCourseIcon(course.course_name);
+    const features = getCourseFeatures(course);
+
+    const price = formatPrice(course.price);
+
+    const originalPrice = course.original_price
+        ? formatPrice(course.original_price)
+        : "";
+
+    const courseMessage =
+        `Hello AXIOM Academy! I am interested in ${course.course_name}. Please share the course details.`;
+
+    const whatsappLink =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(courseMessage)}`;
+
+    card.innerHTML = `
+
+        <div class="course-icon">
+            ${icon}
+        </div>
+
+        <span class="course-category">
+            ${course.mode === "competitive" ? "COMPETITIVE EXAM" : "SCHOOL PROGRAMME"}
+        </span>
+
+        <h3>${course.course_name}</h3>
+
+        <p>${course.description}</p>
+
+        <ul>
+            ${features.map(feature => `<li>${feature}</li>`).join("")}
+        </ul>
+
+        <div class="course-price">
+
+            ${price}
+
+            <small>/ month</small>
+
+            ${originalPrice
+                ? `<del class="original-price">${originalPrice}</del>`
+                : ""
+            }
+
+        </div>
+
+        <a
+            href="${whatsappLink}"
+            class="primary-btn"
+            target="_blank"
+            rel="noopener"
+        >
+            Enquire Now →
+        </a>
+
+    `;
+
+    return card;
+
+}
+
+
+/* ==========================================
+   7. LOAD COURSES FROM CSV
+   ========================================== */
+
+async function loadCourses() {
+
+    const container = document.querySelector("#course-container");
+
+    if (!container) return;
+
+    try {
+
+        const response = await fetch(COURSES_FILE);
+
+        if (!response.ok) {
+            throw new Error("Could not load courses.csv");
         }
 
+        const csvText = await response.text();
 
-        // Generate enquiry ID
+        const courses = parseCSV(csvText);
 
-        const enquiryID =
-            "AXM-" +
-            Date.now().toString(36).toUpperCase().slice(-6);
+        if (courses.length === 0) {
+            throw new Error("No courses found in CSV file");
+        }
 
+        container.innerHTML = "";
 
-        // Prepare WhatsApp message
+        courses.forEach(course => {
 
-        const whatsappMessage = `
-Hello ${ACADEMY.name}!
+            const card = createCourseCard(course);
 
-I want to register for 2 FREE DEMO CLASSES.
+            container.appendChild(card);
 
-----------------------------
+        });
 
-STUDENT DETAILS
+    } catch (error) {
 
-Name: ${name}
+        console.error("Course loading error:", error);
 
-Phone: ${phone}
+        container.innerHTML = `
 
-Email: ${email || "Not provided"}
+            <div class="course-error">
 
-Course: ${course}
+                <h3>Courses temporarily unavailable</h3>
 
-Message: ${message || "Not provided"}
+                <p>
+                    Please contact AXIOM Academy for course details.
+                </p>
 
-Enquiry ID: ${enquiryID}
+                <a
+                    href="https://wa.me/${WHATSAPP_NUMBER}"
+                    class="primary-btn"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Contact on WhatsApp
+                </a>
 
-Location: ${ACADEMY.location}
+            </div>
 
-----------------------------
-
-Please contact me regarding admission.
-
-Thank you!
         `;
 
+    }
 
-        // Create WhatsApp URL
+}
+
+
+/* ==========================================
+   8. FREE DEMO REGISTRATION
+   ========================================== */
+
+const demoForm = document.querySelector("#demo-form");
+
+if (demoForm) {
+
+    demoForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.querySelector("#student-name").value.trim();
+
+        const phone = document.querySelector("#student-phone").value.trim();
+
+        const studentClass = document.querySelector("#student-class").value.trim();
+
+        const message = document.querySelector("#student-message").value.trim();
+
+        if (!name || !phone || !studentClass) {
+
+            alert("Please fill in all required details.");
+
+            return;
+
+        }
+
+        if (!/^[0-9+\-\s()]{8,18}$/.test(phone)) {
+
+            alert("Please enter a valid WhatsApp number.");
+
+            return;
+
+        }
+
+        const whatsappMessage = `
+
+Hello AXIOM Academy!
+
+I want to register for 2 FREE Demo Classes.
+
+Student Name: ${name}
+
+WhatsApp Number: ${phone}
+
+Class: ${studentClass}
+
+Course Interest: ${message || "Not specified"}
+
+Please contact me with the demo class details.
+
+Thank you!
+
+        `.trim();
 
         const whatsappURL =
-            "https://wa.me/" +
-            ACADEMY.whatsapp +
-            "?text=" +
-            encodeURIComponent(whatsappMessage);
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-
-        // Show confirmation
-
-        alert(
-            "Thank you " + name +
-            "! Your enquiry ID is " + enquiryID +
-            ". WhatsApp will open now."
-        );
-
-
-        // Open WhatsApp
-
-        window.open(
-            whatsappURL,
-            "_blank",
-            "noopener,noreferrer"
-        );
-
-
-        // Reset form
-
-        admissionForm.reset();
+        window.open(whatsappURL, "_blank", "noopener");
 
     });
 
 }
 
 
-// 5. FOOTER YEAR
+/* ==========================================
+   9. FOOTER YEAR
+   ========================================== */
 
-const yearElement = document.getElementById("year");
+const yearElement = document.querySelector("#year");
 
 if (yearElement) {
 
@@ -177,53 +450,13 @@ if (yearElement) {
 }
 
 
-// 6. ACTIVE NAVIGATION ON SCROLL
+/* ==========================================
+   10. INITIALIZE WEBSITE
+   ========================================== */
 
-const sections = document.querySelectorAll("section[id]");
+document.addEventListener("DOMContentLoaded", () => {
 
-const navLinks = document.querySelectorAll("nav a[href^='#']");
-
-if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                navLinks.forEach(link => {
-
-                    link.classList.toggle(
-                        "active",
-                        link.getAttribute("href") ===
-                        "#" + entry.target.id
-                    );
-
-                });
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.35
-    });
-
-    sections.forEach(section => observer.observe(section));
-
-}
-
-
-// 7. SCROLL TO TOP BUTTON SUPPORT
-
-window.addEventListener("scroll", function() {
-
-    document.body.classList.toggle(
-        "scrolled",
-        window.scrollY > 100
-    );
+    loadCourses();
 
 });
 
-
-console.log("AXIOM Academy website loaded successfully!");
