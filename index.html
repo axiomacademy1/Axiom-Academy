@@ -175,45 +175,73 @@
       </div>
     </section>
 
-    <!-- CONTACT / DEMO FORM -->
-    <section class="contact-section section" id="contact">
-      <div class="section-heading">
-        <span class="heading-kicker">GET STARTED</span>
-        <h2>Book Your FREE Demo Classes</h2>
-        <p>Share your details and we'll contact you on WhatsApp.</p>
-      </div>
+<!-- CONTACT / DEMO FORM -->
+<section class="contact-section section" id="contact">
 
-      <form class="contact-form" id="enquiryForm">
-        <label for="studentName">Student name</label>
-        <input type="text" id="studentName" placeholder="Enter your name" required>
+  <div class="section-heading">
+    <span class="heading-kicker">GET STARTED</span>
+    <h2>Book Your FREE Demo Classes</h2>
+    <p>Share your details and we'll contact you on WhatsApp.</p>
+  </div>
 
-        <label for="studentPhone">WhatsApp number</label>
-        <input type="tel" id="studentPhone" placeholder="Enter your phone number" required>
+  <form class="contact-form" id="enquiryForm">
 
-        <label for="studentClass">Class / Exam</label>
-        <select id="studentClass" required>
-          <option value="">Select your class or exam</option>
-          <option>Class 8</option>
-          <option>Class 9</option>
-          <option>Class 10</option>
-          <option>Class 11</option>
-          <option>Class 12</option>
-          <option>JEE Main & Advanced</option>
-          <option>NEET</option>
-        </select>
+    <label for="studentName">Student name</label>
+    <input
+      type="text"
+      id="studentName"
+      name="studentName"
+      placeholder="Enter your name"
+      autocomplete="name"
+      required
+    >
 
-        <label for="selectedCourse">Course interested in</label>
-        <select id="selectedCourse" required>
-          <option value="">Select a course</option>
-          <option>Foundation Physics Class 8 to 10</option>
-          <option>Class XI & XII Physics</option>
-          <option>JEE Main & Advanced Physics</option>
-          <option>NEET Physics</option>
-        </select>
+    <label for="studentPhone">WhatsApp number</label>
+    <input
+      type="tel"
+      id="studentPhone"
+      name="studentPhone"
+      placeholder="Enter your phone number"
+      autocomplete="tel"
+      inputmode="tel"
+      required
+    >
 
-        <button type="submit" class="btn btn-orange submit-btn">Book My Free Demo →</button>
-      </form>
-    </section>
+    <label for="studentClass">Class / Exam</label>
+    <select id="studentClass" name="studentClass" required>
+      <option value="">Select your class or exam</option>
+      <option value="Class 8">Class 8</option>
+      <option value="Class 9">Class 9</option>
+      <option value="Class 10">Class 10</option>
+      <option value="Class 11">Class 11</option>
+      <option value="Class 12">Class 12</option>
+      <option value="JEE Main & Advanced">JEE Main & Advanced</option>
+      <option value="NEET">NEET</option>
+    </select>
+
+    <label for="selectedCourse">Course interested in</label>
+    <select id="selectedCourse" name="selectedCourse" required>
+      <option value="">Select a course</option>
+      <option value="Foundation Physics Class 8 to 10">
+        Foundation Physics Class 8 to 10
+      </option>
+      <option value="Class XI & XII Physics">
+        Class XI & XII Physics
+      </option>
+      <option value="JEE Main & Advanced Physics">
+        JEE Main & Advanced Physics
+      </option>
+      <option value="NEET Physics">
+        NEET Physics
+      </option>
+    </select>
+
+    <button type="submit" class="btn btn-orange submit-btn">
+      Book My Free Demo →
+    </button>
+
+  </form>
+</section>
   </main>
 
   <!-- FOOTER -->
