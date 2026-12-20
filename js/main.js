@@ -1,100 +1,81 @@
 
-/* =========================================
-   AXIOM ACADEMY - JAVASCRIPT
-========================================= */
+// AXIOM ACADEMY - WEBSITE JAVASCRIPT
 
 const WHATSAPP_NUMBER = "916009106626";
 
-// MOBILE NAVIGATION
+// Mobile navigation
 const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+const mainNav = document.getElementById("mainNav");
 
-if (menuToggle && navMenu) {
+if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
-    const isOpen = navMenu.classList.toggle("open");
-
-    menuToggle.classList.toggle("active", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute(
-      "aria-label",
-      isOpen ? "Close navigation" : "Open navigation"
-    );
+    mainNav.classList.toggle("open");
+    menuToggle.textContent = mainNav.classList.contains("open") ? "✕" : "☰";
   });
 
-  // Close menu after selecting a navigation link
-  navMenu.querySelectorAll("a").forEach(link => {
+  mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
-      navMenu.classList.remove("open");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
+      mainNav.classList.remove("open");
+      menuToggle.textContent = "☰";
     });
-  });
-
-  // Close menu when clicking outside it
-  document.addEventListener("click", event => {
-    if (
-      !navMenu.contains(event.target) &&
-      !menuToggle.contains(event.target)
-    ) {
-      navMenu.classList.remove("open");
-      menuToggle.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-    }
   });
 }
 
-// CURRENT YEAR
+// Automatically display current year
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
-// COURSE ENQUIRY BUTTONS
-const courseLinks = document.querySelectorAll("[data-course]");
-const courseSelect = document.getElementById("studentClass");
+// Course enquiry buttons
+const courseButtons = document.querySelectorAll(".course-btn");
+const courseSelect = document.getElementById("selectedCourse");
 
-courseLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    const selectedCourse = link.dataset.course;
+courseButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const selectedCourse = button.dataset.course;
 
-    if (courseSelect) {
-      courseSelect.value = selectedCourse;
+    if (courseSelect && selectedCourse) {
+      const matchingOption = Array.from(courseSelect.options).find(
+        option => option.value === selectedCourse ||
+                  option.textContent.trim() === selectedCourse
+      );
+
+      if (matchingOption) {
+        courseSelect.value = matchingOption.value;
+      }
     }
   });
 });
 
-// WHATSAPP ENQUIRY FORM
+// Contact form - send enquiry to WhatsApp
 const enquiryForm = document.getElementById("enquiryForm");
 
 if (enquiryForm) {
-  enquiryForm.addEventListener("submit", event => {
+  enquiryForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("studentName").value.trim();
-    const phone = document.getElementById("studentPhone").value.trim();
-    const course = document.getElementById("studentClass").value;
-    const message = document.getElementById("message").value.trim();
+    const studentName = document.getElementById("studentName").value.trim();
+    const studentPhone = document.getElementById("studentPhone").value.trim();
+    const studentClass = document.getElementById("studentClass").value;
+    const selectedCourse = document.getElementById("selectedCourse").value;
 
-    if (!name || !phone || !course) {
-      alert("Please fill in your name, phone number and course.");
+    if (!studentName || !studentPhone || !studentClass || !selectedCourse) {
+      alert("Please fill in all the details.");
       return;
     }
 
-    const whatsappMessage =
-      `Hello Axiom Academy!\n\n` +
-      `I would like to enquire about your Physics courses.\n\n` +
-      `Student Name: ${name}\n` +
-      `Phone Number: ${phone}\n` +
-      `Interested Course: ${course}\n` +
-      `Message: ${message || "I would like to know more about the course."}\n\n` +
-      `Please share the details. Thank you!`;
+    const message =
+      "Hello Axiom Academy! I want to book my FREE demo classes.%0A%0A" +
+      "Student Name: " + encodeURIComponent(studentName) + "%0A" +
+      "WhatsApp Number: " + encodeURIComponent(studentPhone) + "%0A" +
+      "Class/Exam: " + encodeURIComponent(studentClass) + "%0A" +
+      "Course: " + encodeURIComponent(selectedCourse);
 
     const whatsappURL =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+      "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    window.open(whatsappURL, "_blank");
   });
 }
