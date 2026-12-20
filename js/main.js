@@ -13,9 +13,12 @@ const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
 if (menuToggle && mainNav) {
+
   menuToggle.addEventListener("click", () => {
     mainNav.classList.toggle("open");
-    menuToggle.textContent = mainNav.classList.contains("open") ? "✕" : "☰";
+
+    menuToggle.textContent =
+      mainNav.classList.contains("open") ? "✕" : "☰";
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
@@ -27,7 +30,7 @@ if (menuToggle && mainNav) {
 }
 
 // ==========================================
-// 2. AUTOMATICALLY DISPLAY CURRENT YEAR
+// 2. AUTOMATIC CURRENT YEAR
 // ==========================================
 
 const yearElement = document.getElementById("year");
@@ -37,17 +40,20 @@ if (yearElement) {
 }
 
 // ==========================================
-// 3. COURSE ENQUIRY BUTTONS
+// 3. COURSE SELECTION
 // ==========================================
 
 const courseButtons = document.querySelectorAll(".course-btn");
 const courseSelect = document.getElementById("selectedCourse");
 
 courseButtons.forEach(button => {
+
   button.addEventListener("click", () => {
+
     const selectedCourse = button.dataset.course;
 
     if (courseSelect && selectedCourse) {
+
       const matchingOption = Array.from(courseSelect.options).find(
         option =>
           option.value === selectedCourse ||
@@ -58,33 +64,49 @@ courseButtons.forEach(button => {
         courseSelect.value = matchingOption.value;
       }
     }
+
   });
+
 });
 
 // ==========================================
-// 4. FREE DEMO BOOKING - WHATSAPP
+// 4. WHATSAPP DEMO BOOKING
 // ==========================================
 
 const enquiryForm = document.getElementById("enquiryForm");
 
 if (enquiryForm) {
+
   enquiryForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Get student details
-    const studentName = document.getElementById("studentName").value.trim();
-    const studentPhone = document.getElementById("studentPhone").value.trim();
-    const studentClass = document.getElementById("studentClass").value;
-    const selectedCourse = document.getElementById("selectedCourse").value;
+    const studentName =
+      document.getElementById("studentName").value.trim();
 
-    // Check required fields
-    if (!studentName || !studentPhone || !studentClass || !selectedCourse) {
+    const studentPhone =
+      document.getElementById("studentPhone").value.trim();
+
+    const studentClass =
+      document.getElementById("studentClass").value;
+
+    const selectedCourse =
+      document.getElementById("selectedCourse").value;
+
+    // Validate fields
+
+    if (
+      !studentName ||
+      !studentPhone ||
+      !studentClass ||
+      !selectedCourse
+    ) {
       alert("Please fill in all the details.");
       return;
     }
 
     // Validate phone number
+
     const phoneDigits = studentPhone.replace(/\D/g, "");
 
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
@@ -92,9 +114,10 @@ if (enquiryForm) {
       return;
     }
 
-    // Prepare WhatsApp message
-    const message =
-`Hello Axiom Academy!
+    // Create WhatsApp message
+
+    const message = `
+Hello Axiom Academy!
 
 I want to book my FREE DEMO CLASS.
 
@@ -109,17 +132,20 @@ Course Interested In: ${selectedCourse}
 Please contact me regarding the free demo class.
 
 Thank you!
-Axiom Academy Student`;
+`;
 
-    // Encode complete message
-    const encodedMessage = encodeURIComponent(message);
+    // Generate WhatsApp URL
 
-    // WhatsApp booking link
     const whatsappURL =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(message);
 
-    // Open WhatsApp
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    // Redirect to WhatsApp
+
+    window.location.href = whatsappURL;
 
   });
+
 }
