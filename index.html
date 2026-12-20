@@ -175,6 +175,7 @@
       </div>
     </section>
 
+
 <!-- CONTACT / DEMO FORM -->
 <section class="contact-section section" id="contact">
 
@@ -184,7 +185,11 @@
     <p>Share your details and we'll contact you on WhatsApp.</p>
   </div>
 
-  <form class="contact-form" id="enquiryForm">
+  <form
+    class="contact-form"
+    id="enquiryForm"
+    onsubmit="return sendDemoToWhatsApp(event)"
+  >
 
     <label for="studentName">Student name</label>
     <input
@@ -259,6 +264,86 @@
 
   <a class="whatsapp-float" href="https://wa.me/916009106626" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
 
+
+<!-- EXISTING WEBSITE JAVASCRIPT -->
 <script src="js/script.js" defer></script>
+
+<!-- AXIOM ACADEMY WHATSAPP BOOKING -->
+<script>
+
+function sendDemoToWhatsApp(event) {
+
+    event.preventDefault();
+
+    const WHATSAPP_NUMBER = "916009106626";
+
+    // Get student information
+    const studentName =
+        document.getElementById("studentName").value.trim();
+
+    const studentPhone =
+        document.getElementById("studentPhone").value.trim();
+
+    const studentClass =
+        document.getElementById("studentClass").value;
+
+    const selectedCourse =
+        document.getElementById("selectedCourse").value;
+
+    // Validate form
+    if (
+        !studentName ||
+        !studentPhone ||
+        !studentClass ||
+        !selectedCourse
+    ) {
+        alert("Please fill in all the details.");
+        return false;
+    }
+
+    // Validate phone number
+    const phoneDigits = studentPhone.replace(/\D/g, "");
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        alert("Please enter a valid WhatsApp number.");
+        return false;
+    }
+
+    // Prepare WhatsApp message
+    const message =
+`Hello Axiom Academy!
+
+I want to book my FREE DEMO CLASS.
+
+Student Name: ${studentName}
+
+WhatsApp Number: ${studentPhone}
+
+Class / Exam: ${studentClass}
+
+Course Interested In: ${selectedCourse}
+
+Please contact me regarding my free demo class.
+
+Thank you!
+Axiom Academy Student`;
+
+    // Generate WhatsApp URL
+    const whatsappURL =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    // Redirect student to WhatsApp
+    window.location.assign(whatsappURL);
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
 </body>
 </html>
