@@ -1,178 +1,100 @@
 
-/* ==========================================
-   AXIOM ACADEMY - MAIN JAVASCRIPT
-========================================== */
+/* =========================================
+   AXIOM ACADEMY - JAVASCRIPT
+========================================= */
 
-"use strict";
+const WHATSAPP_NUMBER = "916009106626";
 
-// Official WhatsApp number
-const WHATSAPP = "916009106626";
-
-
-// ==========================================
 // MOBILE NAVIGATION
-// ==========================================
-
 const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+const navMenu = document.getElementById("navMenu");
 
-if (menuToggle && navigation) {
+if (menuToggle && navMenu) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
 
-    menuToggle.addEventListener("click", () => {
+    menuToggle.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
 
-        const opened = navigation.classList.toggle("active");
-
-        menuToggle.textContent = opened ? "✕" : "☰";
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(opened)
-        );
-
+  // Close menu after selecting a navigation link
+  navMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
     });
+  });
 
-    navigation.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navigation.classList.remove("active");
-
-            menuToggle.textContent = "☰";
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
-        });
-
-    });
-
+  // Close menu when clicking outside it
+  document.addEventListener("click", event => {
+    if (
+      !navMenu.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      navMenu.classList.remove("open");
+      menuToggle.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+  });
 }
 
+// CURRENT YEAR
+const yearElement = document.getElementById("year");
 
-// ==========================================
-// WHATSAPP HELPER
-// ==========================================
-
-function openWhatsApp(message) {
-
-    const url =
-        `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
-
-    window.open(url, "_blank", "noopener");
-
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
 }
 
-
-// ==========================================
 // COURSE ENQUIRY BUTTONS
-// ==========================================
+const courseLinks = document.querySelectorAll("[data-course]");
+const courseSelect = document.getElementById("studentClass");
 
-document.querySelectorAll(".course-enquiry").forEach(button => {
+courseLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    const selectedCourse = link.dataset.course;
 
-    button.addEventListener("click", event => {
-
-        event.preventDefault();
-
-        const course = button.dataset.course;
-
-        const message = `Hello AXIOM Academy!
-
-I am interested in ${course}.
-
-Please share the course details, class timings and admission process.
-
-Thank you.`;
-
-        openWhatsApp(message);
-
-    });
-
+    if (courseSelect) {
+      courseSelect.value = selectedCourse;
+    }
+  });
 });
 
+// WHATSAPP ENQUIRY FORM
+const enquiryForm = document.getElementById("enquiryForm");
 
-// ==========================================
-// FREE DEMO REGISTRATION
-// ==========================================
+if (enquiryForm) {
+  enquiryForm.addEventListener("submit", event => {
+    event.preventDefault();
 
-const demoForm = document.getElementById("demoForm");
+    const name = document.getElementById("studentName").value.trim();
+    const phone = document.getElementById("studentPhone").value.trim();
+    const course = document.getElementById("studentClass").value;
+    const message = document.getElementById("message").value.trim();
 
-if (demoForm) {
+    if (!name || !phone || !course) {
+      alert("Please fill in your name, phone number and course.");
+      return;
+    }
 
-    demoForm.addEventListener("submit", event => {
+    const whatsappMessage =
+      `Hello Axiom Academy!\n\n` +
+      `I would like to enquire about your Physics courses.\n\n` +
+      `Student Name: ${name}\n` +
+      `Phone Number: ${phone}\n` +
+      `Interested Course: ${course}\n` +
+      `Message: ${message || "I would like to know more about the course."}\n\n` +
+      `Please share the details. Thank you!`;
 
-        event.preventDefault();
+    const whatsappURL =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
-        const name =
-            document.getElementById("studentName").value.trim();
-
-        const phone =
-            document.getElementById("studentPhone").value.trim();
-
-        const studentClass =
-            document.getElementById("studentClass").value.trim();
-
-        const course =
-            document.getElementById("studentMessage").value.trim();
-
-
-        // Validate phone number
-
-        const cleanPhone = phone.replace(/[\s()+-]/g, "");
-
-        if (!/^\d{8,15}$/.test(cleanPhone)) {
-
-            alert("Please enter a valid WhatsApp number.");
-
-            return;
-
-        }
-
-
-        // WhatsApp message
-
-        const message = `Hello AXIOM Academy!
-
-I want to register for 2 FREE Demo Classes.
-
-Student Name: ${name}
-
-WhatsApp Number: ${phone}
-
-Class: ${studentClass}
-
-Course Interest: ${course || "Not specified"}
-
-Please contact me with demo class details.
-
-Thank you.`;
-
-
-        // Open WhatsApp
-
-        openWhatsApp(message);
-
-    });
-
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
 }
-
-
-// ==========================================
-// AUTOMATIC FOOTER YEAR
-// ==========================================
-
-const year = document.getElementById("year");
-
-if (year) {
-
-    year.textContent = new Date().getFullYear();
-
-}
-
-
-// ==========================================
-// CURRENT PAGE INITIALIZATION
-// ==========================================
-
-console.log("AXIOM Academy website loaded successfully.");
