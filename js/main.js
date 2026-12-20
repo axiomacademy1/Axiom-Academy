@@ -3,8 +3,6 @@
 // AXIOM ACADEMY - WEBSITE JAVASCRIPT
 // ==========================================
 
-const WHATSAPP_NUMBER = "916009106626";
-
 // ==========================================
 // 1. MOBILE NAVIGATION
 // ==========================================
@@ -15,18 +13,25 @@ const mainNav = document.getElementById("mainNav");
 if (menuToggle && mainNav) {
 
   menuToggle.addEventListener("click", () => {
+
     mainNav.classList.toggle("open");
 
     menuToggle.textContent =
       mainNav.classList.contains("open") ? "✕" : "☰";
+
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
+
     link.addEventListener("click", () => {
+
       mainNav.classList.remove("open");
       menuToggle.textContent = "☰";
+
     });
+
   });
+
 }
 
 // ==========================================
@@ -36,14 +41,17 @@ if (menuToggle && mainNav) {
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
+
   yearElement.textContent = new Date().getFullYear();
+
 }
 
 // ==========================================
-// 3. COURSE SELECTION
+// 3. COURSE ENQUIRY BUTTONS
 // ==========================================
 
 const courseButtons = document.querySelectorAll(".course-btn");
+
 const courseSelect = document.getElementById("selectedCourse");
 
 courseButtons.forEach(button => {
@@ -61,8 +69,11 @@ courseButtons.forEach(button => {
       );
 
       if (matchingOption) {
+
         courseSelect.value = matchingOption.value;
+
       }
+
     }
 
   });
@@ -70,82 +81,6 @@ courseButtons.forEach(button => {
 });
 
 // ==========================================
-// 4. WHATSAPP DEMO BOOKING
+// 4. END OF WEBSITE JAVASCRIPT
+// WHATSAPP BOOKING IS HANDLED IN INDEX.HTML
 // ==========================================
-
-const enquiryForm = document.getElementById("enquiryForm");
-
-if (enquiryForm) {
-
-  enquiryForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const studentName =
-      document.getElementById("studentName").value.trim();
-
-    const studentPhone =
-      document.getElementById("studentPhone").value.trim();
-
-    const studentClass =
-      document.getElementById("studentClass").value;
-
-    const selectedCourse =
-      document.getElementById("selectedCourse").value;
-
-    // Validate fields
-
-    if (
-      !studentName ||
-      !studentPhone ||
-      !studentClass ||
-      !selectedCourse
-    ) {
-      alert("Please fill in all the details.");
-      return;
-    }
-
-    // Validate phone number
-
-    const phoneDigits = studentPhone.replace(/\D/g, "");
-
-    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-      alert("Please enter a valid WhatsApp number.");
-      return;
-    }
-
-    // Create WhatsApp message
-
-    const message = `
-Hello Axiom Academy!
-
-I want to book my FREE DEMO CLASS.
-
-Student Name: ${studentName}
-
-WhatsApp Number: ${studentPhone}
-
-Class / Exam: ${studentClass}
-
-Course Interested In: ${selectedCourse}
-
-Please contact me regarding the free demo class.
-
-Thank you!
-`;
-
-    // Generate WhatsApp URL
-
-    const whatsappURL =
-      "https://wa.me/" +
-      WHATSAPP_NUMBER +
-      "?text=" +
-      encodeURIComponent(message);
-
-    // Redirect to WhatsApp
-
-    window.location.href = whatsappURL;
-
-  });
-
-}
