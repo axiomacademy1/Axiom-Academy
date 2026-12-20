@@ -4,512 +4,385 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AXIOM Academy - Physics coaching for Classes 8-12, JEE Main, JEE Advanced and NEET. Learn Physics the Right Way with an IITian.">
-  <title>AXIOM Academy | Learn Physics the Right Way</title>
-
+  <meta name="description" content="Axiom Academy - Concept-based Physics coaching for Classes 8–12, JEE and NEET.">
+  <title>Axiom Academy | Physics Made Understandable</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- TOP BAR -->
-<div class="top">
-  <div class="container top-inner">
-    <span>Dream Big <b>•</b> Work Hard <b>•</b> Achieve More</span>
-    <span>Admissions Open · 2027–28</span>
-  </div>
-</div>
+  <!-- HEADER -->
+  <header class="header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-name">AXIOM <small>ACADEMY</small></span>
+      </a>
 
-<!-- HEADER -->
-<header>
-  <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
-    <a href="#home" class="logo">
-      AXIOM <span>ACADEMY</span>
-      <small>ONLINE PHYSICS COACHING</small>
-    </a>
+      <nav class="nav" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About</a>
+        <a href="#mentor">Our Mentor</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Join a Free Demo <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> LEARN PHYSICS THE RIGHT WAY</div>
+          <h1>Understand the<br>concept. <span>Master</span><br>the subject.</h1>
+          <p class="hero-description">
+            Physics is not about memorising formulas. It is about understanding
+            how the world works. Build strong concepts and become confident
+            problem solvers with Axiom Academy.
+          </p>
 
-    <nav id="navigation">
-      <a href="#home">Home</a>
-      <a href="#courses">Courses</a>
-      <a href="#mentor">Mentor</a>
-      <a href="#why">Why Axiom</a>
-      <a href="#contact" class="nav-btn">Free Demo</a>
-    </nav>
+          <div class="hero-actions">
+            <a href="#courses" class="btn btn-primary">Explore Courses <span>→</span></a>
+            <a href="#contact" class="btn btn-outline">Book Free Demo</a>
+          </div>
 
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero" id="home">
-
-  <div class="container hero-grid">
-
-    <div class="hero-content">
-
-      <span class="tag">ONLINE PHYSICS BATCHES</span>
-
-      <h1>
-        Learn Physics
-        <span>The Right Way.</span>
-      </h1>
-
-      <h2>Build Concepts. Master Problems. Achieve More.</h2>
-
-      <p>
-        Quality online Physics coaching for Classes 8–12,
-        JEE Main, JEE Advanced and NEET aspirants.
-        Learn through conceptual clarity and structured preparation.
-      </p>
-
-      <div class="iit-line">
-        IIT-LEVEL CONCEPTUAL LEARNING
-      </div>
-
-      <p class="iit-subline">
-        From Fundamentals to Advanced Problem Solving.
-        Think Like a Scientist. Solve Like an IITian.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#contact" class="btn">Book 2 FREE Demo Classes →</a>
-        <a href="#courses" class="btn btn-outline">Explore Courses</a>
-      </div>
-
-      <div class="hero-points">
-        <span>✓ Live Interactive Classes</span>
-        <span>✓ Personal Doubt Support</span>
-        <span>✓ Concept-Based Learning</span>
-      </div>
-
-      <div class="stats">
-        <div>
-          <strong>2</strong>
-          <span>FREE Demo Classes</span>
+          <div class="hero-proof">
+            <div class="proof-icon">✦</div>
+            <div>
+              <strong>Concept-first learning</strong>
+              <small>Clear explanations. Strong fundamentals.</small>
+            </div>
+          </div>
         </div>
-        <div>
-          <strong>100%</strong>
-          <span>Concept Focus</span>
-        </div>
-        <div>
-          <strong>LIVE</strong>
-          <span>Interactive Learning</span>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <div class="physics-stamp">THINK<br>BEYOND<br>FORMULAS.</div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="atom-symbol">⚛</div>
+            <div class="hero-note">
+              <span class="note-icon">∑</span>
+              <div><strong>Physics made simple</strong><small>Learn • Understand • Apply</small></div>
+            </div>
+          </div>
+          <div class="floating-equation equation-one">F = ma</div>
+          <div class="floating-equation equation-two">E = mc²</div>
+          <div class="hero-spark">✳</div>
         </div>
       </div>
+      <div class="hero-bottom-line"></div>
+    </section>
 
-    </div>
-
-    <div class="hero-image">
-
-      <div class="physics-card">
-
-        <div class="small-title">THINK PHYSICS</div>
-
-        <div class="formula">F = ma</div>
-        <div class="formula">E = mc²</div>
-        <div class="formula">V = IR</div>
-        <div class="formula">F = qE</div>
-
-        <div class="physics-divider"></div>
-
-        <h2>THINK. LEARN. SOLVE.</h2>
-        <p>Understand the Universe</p>
-
-        <div class="iit-stamp">IIT INSPIRED LEARNING</div>
-
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div><strong>08–12</strong><span>School Classes</span></div>
+        <div><strong>JEE</strong><span>Engineering Entrance</span></div>
+        <div><strong>NEET</strong><span>Medical Entrance</span></div>
+        <div><strong>100%</strong><span>Concept-focused Approach</span></div>
       </div>
+    </section>
 
-    </div>
+    <!-- COURSES -->
+    <section class="section courses-section" id="courses">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">WHAT WE TEACH</div>
+            <h2>Choose your <span>learning path.</span></h2>
+          </div>
+          <p>From building your first Physics concepts to preparing for competitive examinations, find the right course for your goals.</p>
+        </div>
 
-  </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-number">01</span>
+              <span class="course-icon">◈</span>
+            </div>
+            <span class="course-tag">FOUNDATION</span>
+            <h3>Classes 8–10</h3>
+            <p>Build a strong foundation in Physics with simple explanations, visual learning and practical examples.</p>
+            <ul>
+              <li>Concept clarity</li>
+              <li>Numerical problem solving</li>
+              <li>School exam preparation</li>
+            </ul>
+            <a href="#contact" class="course-link" data-course="Classes 8–10">Enquire now <span>↗</span></a>
+          </article>
 
-</section>
+          <article class="course-card featured-course">
+            <div class="popular-label">POPULAR CHOICE</div>
+            <div class="course-top">
+              <span class="course-number">02</span>
+              <span class="course-icon">⌁</span>
+            </div>
+            <span class="course-tag">SENIOR SECONDARY</span>
+            <h3>Classes 11–12</h3>
+            <p>Understand advanced Physics topics and develop the confidence to solve challenging questions.</p>
+            <ul>
+              <li>Complete syllabus coverage</li>
+              <li>Board examination preparation</li>
+              <li>Numericals and derivations</li>
+            </ul>
+            <a href="#contact" class="course-link" data-course="Classes 11–12">Enquire now <span>↗</span></a>
+          </article>
 
-<!-- DEMO BANNER -->
-<section class="demo-strip">
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-number">03</span>
+              <span class="course-icon">✳</span>
+            </div>
+            <span class="course-tag">ENGINEERING ENTRANCE</span>
+            <h3>JEE Physics</h3>
+            <p>Strengthen your fundamentals and practise the application of concepts for JEE Main and Advanced.</p>
+            <ul>
+              <li>Conceptual problem solving</li>
+              <li>JEE-level practice</li>
+              <li>Exam-oriented revision</li>
+            </ul>
+            <a href="#contact" class="course-link" data-course="JEE Physics">Enquire now <span>↗</span></a>
+          </article>
 
-  <div class="container demo-inner">
-
-    <div>
-      <span class="demo-label">SPECIAL OFFER</span>
-      <h2>Admissions Open!</h2>
-      <h3>2 FREE Demo Classes Available</h3>
-      <p>Experience our teaching methodology before joining.</p>
-    </div>
-
-    <a href="#contact" class="btn dark-btn">Register Now →</a>
-
-  </div>
-
-</section>
-
-<!-- COURSES -->
-<section class="courses" id="courses">
-
-  <div class="container">
-
-    <div class="section-title">
-      <span>COURSES OFFERED</span>
-      <h2>Choose Your Physics Course</h2>
-      <p>
-        Structured programmes for school students
-        and competitive exam aspirants.
-      </p>
-    </div>
-
-    <div class="course-grid">
-
-      <!-- JEE -->
-      <article class="course-card">
-
-        <div class="course-icon purple">🚀</div>
-
-        <span class="course-label">COMPETITIVE EXAM</span>
-
-        <h3>JEE Main & Advanced Physics</h3>
-
-        <p>
-          Concept-based Physics for JEE Main and Advanced,
-          with PYQs, advanced problem solving and DPPs.
-        </p>
-
-        <ul>
-          <li>JEE Main & Advanced preparation</li>
-          <li>Previous Year Questions</li>
-          <li>Advanced problem solving</li>
-          <li>DPP after every class</li>
-        </ul>
-
-        <div class="price">₹1,000 <small>/ month</small></div>
-
-        <a class="btn course-enquiry"
-          data-course="JEE Main & Advanced Physics" href="#contact">
-          Enquire Now →
-        </a>
-
-      </article>
-
-      <!-- NEET -->
-      <article class="course-card">
-
-        <div class="course-icon green">⚕</div>
-
-        <span class="course-label">COMPETITIVE EXAM</span>
-
-        <h3>NEET Physics</h3>
-
-        <p>
-          NEET Physics from basics to exam level,
-          with handwritten notes, PYQs and weekly tests.
-        </p>
-
-        <ul>
-          <li>NCERT-based preparation</li>
-          <li>Handwritten notes</li>
-          <li>Previous Year Questions</li>
-          <li>Weekly tests</li>
-        </ul>
-
-        <div class="price">₹1,000 <small>/ month</small></div>
-
-        <a class="btn course-enquiry"
-          data-course="NEET Physics" href="#contact">
-          Enquire Now →
-        </a>
-
-      </article>
-
-      <!-- CLASS XI XII -->
-      <article class="course-card">
-
-        <div class="course-icon cyan">📚</div>
-
-        <span class="course-label">SCHOOL PROGRAMME</span>
-
-        <h3>Class XI & XII Physics</h3>
-
-        <p>
-          Physics for CBSE, ISC and State Boards,
-          with concept clarity, notes, DPPs and tests.
-        </p>
-
-        <ul>
-          <li>CBSE, ISC and State Boards</li>
-          <li>Concept clarity</li>
-          <li>Notes and DPPs</li>
-          <li>Regular tests</li>
-        </ul>
-
-        <div class="price">₹800 <small>/ month</small></div>
-
-        <a class="btn course-enquiry"
-          data-course="Class XI & XII Physics" href="#contact">
-          Enquire Now →
-        </a>
-
-      </article>
-
-      <!-- FOUNDATION -->
-      <article class="course-card">
-
-        <div class="course-icon orange">💡</div>
-
-        <span class="course-label">SCHOOL PROGRAMME</span>
-
-        <h3>Foundation Physics (Class 8–10)</h3>
-
-        <p>
-          Build strong Physics basics with simple concepts,
-          regular practice and DPPs.
-        </p>
-
-        <ul>
-          <li>Strong Physics fundamentals</li>
-          <li>Simple concept explanations</li>
-          <li>Regular practice</li>
-          <li>DPP after every class</li>
-        </ul>
-
-        <div class="price">₹500 <small>/ month</small></div>
-
-        <a class="btn course-enquiry"
-          data-course="Foundation Physics Class 8 to 10" href="#contact">
-          Enquire Now →
-        </a>
-
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- WHY AXIOM -->
-<section class="features" id="why">
-
-  <div class="container">
-
-    <div class="section-title">
-      <span>WHY AXIOM ACADEMY?</span>
-      <h2>Physics Made Understandable</h2>
-      <p>
-        We focus on understanding Physics,
-        not simply memorising formulas.
-      </p>
-    </div>
-
-    <div class="feature-grid">
-
-      <div class="feature">
-        <div class="feature-icon">🎯</div>
-        <h3>Concept Clarity</h3>
-        <p>Understand fundamental concepts before solving difficult problems.</p>
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-number">04</span>
+              <span class="course-icon">◎</span>
+            </div>
+            <span class="course-tag">MEDICAL ENTRANCE</span>
+            <h3>NEET Physics</h3>
+            <p>Make Physics approachable through clear concepts, focused practice and structured preparation.</p>
+            <ul>
+              <li>NCERT-focused learning</li>
+              <li>MCQ practice</li>
+              <li>Previous-year questions</li>
+            </ul>
+            <a href="#contact" class="course-link" data-course="NEET Physics">Enquire now <span>↗</span></a>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="feature">
-        <div class="feature-icon">📚</div>
-        <h3>Quality Notes</h3>
-        <p>Organised notes, formulas and important concepts.</p>
+    <!-- WHY AXIOM -->
+    <section class="section why-section" id="about">
+      <div class="container why-grid">
+        <div class="why-visual">
+          <div class="why-card">
+            <span class="big-quote">“</span>
+            <h3>Don't just learn<br>the formula.<br><em>Understand why.</em></h3>
+            <div class="why-card-bottom">
+              <span>THE AXIOM APPROACH</span><span>✳</span>
+            </div>
+          </div>
+          <div class="small-orbit">∫</div>
+        </div>
+
+        <div class="why-content">
+          <div class="eyebrow">THE AXIOM ADVANTAGE</div>
+          <h2>Better concepts.<br><span>Better confidence.</span></h2>
+          <p class="section-intro">We make Physics easier to understand by connecting fundamental ideas with real-world applications and systematic problem solving.</p>
+
+          <div class="advantage-list">
+            <div class="advantage-item">
+              <span class="advantage-icon">01</span>
+              <div><h3>Concept-based teaching</h3><p>Understand the logic behind every formula and principle.</p></div>
+            </div>
+            <div class="advantage-item">
+              <span class="advantage-icon">02</span>
+              <div><h3>Step-by-step problem solving</h3><p>Learn how to approach questions with clarity and confidence.</p></div>
+            </div>
+            <div class="advantage-item">
+              <span class="advantage-icon">03</span>
+              <div><h3>Structured practice</h3><p>Build accuracy through regular practice and revision.</p></div>
+            </div>
+            <div class="advantage-item">
+              <span class="advantage-icon">04</span>
+              <div><h3>Personal learning support</h3><p>Get guidance to identify gaps and improve your understanding.</p></div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="feature">
-        <div class="feature-icon">✍</div>
-        <h3>Regular Practice</h3>
-        <p>Daily practice problems, DPPs and previous year questions.</p>
+    <!-- MENTOR -->
+    <section class="section mentor-section" id="mentor">
+      <div class="container mentor-grid">
+        <div class="mentor-photo-wrap">
+          <div class="mentor-photo">
+            <img src="images/mentor.jpg" alt="Axiom Academy Physics mentor"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="photo-placeholder">YOUR<br>PHOTO</div>
+          </div>
+          <div class="mentor-photo-caption"><span>✳</span> YOUR GUIDE IN PHYSICS</div>
+        </div>
+
+        <div class="mentor-content">
+          <div class="eyebrow">MEET YOUR MENTOR</div>
+          <h2>Learn Physics with<br><span>clarity and purpose.</span></h2>
+          <p class="mentor-lead">A strong teacher doesn't just explain what happens. A strong teacher helps you understand why it happens.</p>
+          <p class="mentor-description">
+            Learn with a Physics postgraduate from IIT Guwahati, with an emphasis
+            on clear explanations, conceptual understanding and logical
+            problem-solving methods.
+          </p>
+          <div class="mentor-qualification">
+            <span class="qualification-icon">✦</span>
+            <div><strong>M.Sc. Physics</strong><small>Indian Institute of Technology Guwahati</small></div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Learn with us <span>→</span></a>
+        </div>
       </div>
+    </section>
 
-      <div class="feature">
-        <div class="feature-icon">💡</div>
-        <h3>Doubt Support</h3>
-        <p>Get your Physics doubts cleared and strengthen your understanding.</p>
+    <!-- LEARNING PROCESS -->
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-heading centered-heading">
+          <div class="eyebrow">HOW WE LEARN</div>
+          <h2>A simple path to <span>stronger Physics.</span></h2>
+          <p>Every topic follows a clear learning process.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-item">
+            <span class="process-no">01</span>
+            <div class="process-symbol">◉</div>
+            <h3>Understand</h3>
+            <p>Start with the fundamental concept and build your understanding.</p>
+          </div>
+          <div class="process-item">
+            <span class="process-no">02</span>
+            <div class="process-symbol">∑</div>
+            <h3>Apply</h3>
+            <p>Connect concepts with equations, examples and real situations.</p>
+          </div>
+          <div class="process-item">
+            <span class="process-no">03</span>
+            <div class="process-symbol">✎</div>
+            <h3>Practise</h3>
+            <p>Solve problems of increasing difficulty and improve accuracy.</p>
+          </div>
+          <div class="process-item">
+            <span class="process-no">04</span>
+            <div class="process-symbol">↗</div>
+            <h3>Improve</h3>
+            <p>Review your progress, revise important ideas and grow in confidence.</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="feature">
-        <div class="feature-icon">📊</div>
-        <h3>Regular Tests</h3>
-        <p>Evaluate your progress through regular tests and assessments.</p>
+    <!-- DEMO BANNER -->
+    <section class="demo-section">
+      <div class="container">
+        <div class="demo-banner">
+          <div class="demo-decoration">⚛</div>
+          <div class="demo-content">
+            <div class="eyebrow light-eyebrow">YOUR FIRST STEP STARTS HERE</div>
+            <h2>Experience a better way<br>to learn Physics.</h2>
+            <p>Talk to us and book your free demo class.</p>
+          </div>
+          <a href="#contact" class="btn btn-light">Book Free Demo <span>↗</span></a>
+        </div>
       </div>
+    </section>
 
-      <div class="feature">
-        <div class="feature-icon">💻</div>
-        <h3>Live Online Classes</h3>
-        <p>Learn from anywhere with interactive online Physics classes.</p>
-      </div>
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-content">
+          <div class="eyebrow">LET'S GET STARTED</div>
+          <h2>Your Physics journey<br>starts <span>right here.</span></h2>
+          <p>Have questions about courses or batches? Send us an enquiry. We'll connect with you on WhatsApp.</p>
 
-    </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">◉</span>
+            <div><strong>WhatsApp</strong><small>+91 60091 06626</small></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon">✳</span>
+            <div><strong>Courses</strong><small>Classes 8–12 | JEE | NEET</small></div>
+          </div>
+        </div>
 
-  </div>
-</section>
+        <form class="contact-form" id="enquiryForm">
+          <h3>Enquire now</h3>
+          <p>Fill in your details and we'll get in touch.</p>
 
-<!-- IIT MESSAGE -->
-<section class="iit-banner">
+          <label for="studentName">Student name</label>
+          <input type="text" id="studentName" name="studentName" placeholder="Enter your name" required>
 
-  <div class="container">
+          <label for="studentPhone">Phone number</label>
+          <input type="tel" id="studentPhone" name="studentPhone" placeholder="Enter your phone number" pattern="[0-9+\-\s]{10,15}" required>
 
-    <span>THE AXIOM LEARNING PHILOSOPHY</span>
+          <label for="studentClass">Interested course</label>
+          <select id="studentClass" name="studentClass" required>
+            <option value="">Select a course</option>
+            <option>Classes 8–10</option>
+            <option>Classes 11–12</option>
+            <option>JEE Physics</option>
+            <option>NEET Physics</option>
+            <option>Other enquiry</option>
+          </select>
 
-    <h2>Strong Concepts Today,</h2>
-    <h2 class="yellow">Top Rank Tomorrow.</h2>
+          <label for="message">Your message <span>(optional)</span></label>
+          <textarea id="message" name="message" rows="3" placeholder="What would you like to know?"></textarea>
 
-    <p>
-      Physics is not about memorising formulas.
-      It is about understanding the logic behind the universe.
-    </p>
-
-    <div class="iit-points">
-      <span>CONCEPTUAL THINKING</span>
-      <span>LOGICAL REASONING</span>
-      <span>ADVANCED PROBLEM SOLVING</span>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- MENTOR -->
-<section class="mentor" id="mentor">
-
-  <div class="container mentor-grid">
-
-    <div class="mentor-image">
-      <img src="images/mentor.jpg"
-        alt="Dipta Debnath, Physics Mentor"
-        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-
-      <div class="photo-fallback">YOUR MENTOR</div>
-    </div>
-
-    <div class="mentor-content">
-
-      <span class="tag">MEET YOUR PHYSICS MENTOR</span>
-
-      <div class="mentor-line">MENTORED BY</div>
-
-      <h2>Dipta Debnath</h2>
-
-      <div class="qualification">
-        M.Sc. Physics
-      </div>
-
-      <h3 class="iit-name">IIT GUWAHATI</h3>
-
-      <p>
-        Welcome to AXIOM Academy, where Physics is taught through
-        conceptual understanding, logical reasoning and problem-solving.
-      </p>
-
-      <p>
-        My goal is to make Physics simple, interesting and accessible
-        for students preparing for school examinations, JEE and NEET.
-      </p>
-
-      <div class="mentor-quote">
-        "Learn Physics the Right Way with an IITian."
-      </div>
-
-      <a href="#contact" class="btn">Learn With Me →</a>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-
-  <div class="container">
-
-    <div class="section-title">
-      <span>GET IN TOUCH</span>
-      <h2>Begin Your Physics Journey</h2>
-      <p>Register for your two free demo classes today.</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-box">
-
-        <h3>Contact AXIOM Academy</h3>
-          
-        <p>📱 WhatsApp: +91 6009106626</p>
-        <p>🎓 Classes 8–12 | JEE | NEET</p>
-        <p>💻 Online Live Classes</p>
-
-        <a href="https://wa.me/916009106626"
-          target="_blank" rel="noopener" class="btn">
-          Chat on WhatsApp
-        </a>
-
-      </div>
-
-      <div class="contact-box">
-
-        <h3>Book Your Free Demo</h3>
-
-        <form id="demoForm">
-
-          <input type="text" id="studentName"
-            placeholder="Student Name" required>
-
-          <input type="tel" id="studentPhone"
-            placeholder="WhatsApp Number" required>
-
-          <input type="text" id="studentClass"
-            placeholder="Class (8, 9, 10, 11 or 12)" required>
-
-          <textarea id="studentMessage"
-            placeholder="Which course are you interested in?"></textarea>
-
-          <button type="submit" class="btn">
-            Book Free Demo →
-          </button>
-
+          <button type="submit" class="btn btn-primary form-submit">Send Enquiry on WhatsApp <span>↗</span></button>
+          <small class="form-note">Your enquiry will open in WhatsApp for you to send.</small>
         </form>
-
       </div>
+    </section>
+  </main>
 
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="#top" class="logo footer-logo">
+          <span class="logo-mark">A</span>
+          <span class="logo-name">AXIOM <small>ACADEMY</small></span>
+        </a>
+        <p>Making Physics understandable.<br>Building confidence through concepts.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Explore</strong>
+        <a href="#courses">Courses</a>
+        <a href="#about">Why Axiom</a>
+        <a href="#mentor">Our Mentor</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <strong>Learn with us</strong>
+        <a href="#courses">Classes 8–10</a>
+        <a href="#courses">Classes 11–12</a>
+        <a href="#courses">JEE Physics</a>
+        <a href="#courses">NEET Physics</a>
+      </div>
+      <div class="footer-contact">
+        <strong>Get in touch</strong>
+        <p>WhatsApp: +91 60091 06626</p>
+        <a class="footer-whatsapp" href="https://wa.me/916009106626" target="_blank" rel="noopener">Chat with us ↗</a>
+      </div>
     </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> Axiom Academy. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
-  </div>
+  <a class="floating-whatsapp" href="https://wa.me/916009106626?text=Hello%20Axiom%20Academy%2C%20I%20want%20to%20know%20about%20your%20Physics%20courses." target="_blank" rel="noopener" aria-label="Chat with Axiom Academy on WhatsApp">
+    <span>◉</span>
+  </a>
 
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-  <div class="container">
-
-    <a href="#home" class="logo">
-      AXIOM <span>ACADEMY</span>
-    </a>
-
-    <p>Learn Physics. Think Better. Achieve More.</p>
-
-    <p class="footer-iit">
-      M.Sc. Physics | IIT Guwahati
-    </p>
-
-    <p>© <span id="year"></span> AXIOM Academy. All Rights Reserved.</p>
-
-  </div>
-
-</footer>
-
-<!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/916009106626"
-  class="whatsapp" target="_blank"
-  rel="noopener" aria-label="WhatsApp">
-  ☎
-</a>
-
-<script src="js/main.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
